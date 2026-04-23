@@ -1,17 +1,30 @@
 package com.ecommerce;
 
+import com.ecommerce.domain.product.Money;
+import com.ecommerce.domain.product.Product;
+import com.ecommerce.domain.product.SKU;
+
+import java.math.BigDecimal;
+
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+        try {
+            Money price = new Money(new BigDecimal("10000"), "FCFA");
+            SKU sku = new SKU("ABC-12345");
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
+            Product product = new Product(sku, "Laptop", price);
+
+            product.applyDiscount(new BigDecimal("10"));
+
+            System.out.println("New price: " + product.getPrice());
+
+            // TEST FAIL
+            new Money(new BigDecimal("-100"), "FCFA");
+
+        } catch (Exception e) {
+            System.out.println("Erreur capturée : " + e.getMessage());
         }
     }
 }

@@ -6,7 +6,7 @@ import com.ecommerce.domain.exception.InvalidMoneyException;
 import java.math.BigDecimal;
 import java.util.Objects;
 
-public record Money () {
+public record Money (BigDecimal amount, String currency) {
     public Money{
         if (this == null) {
             throw new InvalidMoneyException("Money cannot be null");

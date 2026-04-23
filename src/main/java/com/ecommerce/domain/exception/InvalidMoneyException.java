@@ -1,4 +1,7 @@
 package com.ecommerce.domain.exception;
 
-public class InvalidMoneyException {
+public class InvalidMoneyException extends RuntimeException {
+    public InvalidMoneyException(String message) {
+        super(message);
+    }
 }
